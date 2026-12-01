@@ -1,0 +1,53 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: swasthyapath-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+
+# OpenAPI / Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+# JWT Configuration (Override JWT_SECRET in production)
+jwt:
+  secret: ${JWT_SECRET:swasthyapath-dev-jwt-secret-key-must-be-at-least-256-bits-long-2026}
+  access-token-expiration-seconds: ${JWT_ACCESS_EXPIRATION_SECONDS:900}
+  refresh-token-expiration-seconds: ${JWT_REFRESH_EXPIRATION_SECONDS:604800}
+
+# Structured Logging with Correlation ID support
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{correlationId:-SYSTEM}] %-5level %logger{36} - %msg%n"
+  level:
+    root: INFO
+    com.swasthyapath: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
+
+# External AI Navigation Service Configuration
+swasthyapath:
+  ai:
+    enabled: ${AI_SERVICE_ENABLED:false}
+    base-url: ${AI_SERVICE_BASE_URL:http://localhost:8090}
+    api-key: ${AI_SERVICE_API_KEY:}
+    timeout-ms: ${AI_SERVICE_TIMEOUT_MS:3000}
